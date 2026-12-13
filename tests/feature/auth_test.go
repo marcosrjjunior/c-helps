@@ -79,12 +79,12 @@ func onlyAcmeMembers(t *testing.T) *laraveltest.Client {
 
 func TestCompanyMembersCanSignInWhenSignInIsLimitedToTheCompany(t *testing.T) {
 	client := onlyAcmeMembers(t)
-	github := httpclienttest.New(client).
+	githubAPI := httpclienttest.New(client).
 		Respond("api.github.com/users/octocat/orgs", httpclienttest.JSON([]map[string]string{{"login": "Acme"}}))
 
 	client.FakeSocial(social.GitHub, octocat).Get("/auth/github/callback").AssertRedirect("/").AssertAuthenticated()
 
-	github.AssertSentCount(1)
+	githubAPI.AssertSentCount(1)
 }
 
 func TestOutsidersAreTurnedAwayWhenSignInIsLimitedToTheCompany(t *testing.T) {
@@ -99,9 +99,9 @@ func TestOutsidersAreTurnedAwayWhenSignInIsLimitedToTheCompany(t *testing.T) {
 
 func TestAnyoneCanSignInWhenSignInIsNotLimitedToTheCompany(t *testing.T) {
 	client := tests.New(t, laraveltest.Env(map[string]string{"COMPANY_NAME": "acme"}))
-	github := httpclienttest.New(client)
+	githubAPI := httpclienttest.New(client)
 
 	client.FakeSocial(social.GitHub, octocat).Get("/auth/github/callback").AssertRedirect("/").AssertAuthenticated()
 
-	github.AssertSentCount(0)
+	githubAPI.AssertSentCount(0)
 }

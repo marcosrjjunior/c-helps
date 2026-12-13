@@ -42,34 +42,34 @@ func TestOnlyTheAuthorCanChangeAnAnswer(t *testing.T) {
 	path := fmt.Sprintf("/answers/%d", answer.ID)
 	form := url.Values{"text": {"An improved answer text."}}
 
-	as := client.ActingAs(&stranger)
-	as.Get(path + "/edit").AssertForbidden()
-	as.Put(path, form).AssertForbidden()
-	as.Delete(path).AssertForbidden()
+	asStranger := client.ActingAs(&stranger)
+	asStranger.Get(path + "/edit").AssertForbidden()
+	asStranger.Put(path, form).AssertForbidden()
+	asStranger.Delete(path).AssertForbidden()
 
-	author := client.ActingAs(answer.User)
-	author.Put(path, form).AssertOK()
+	asAuthor := client.ActingAs(answer.User)
+	asAuthor.Put(path, form).AssertOK()
 	client.AssertDatabaseHas("answers", db.Values{"id": answer.ID, "text": "An improved answer text."})
 
-	author.Delete(path).AssertRedirect(fmt.Sprintf("/questions/%d", answer.QuestionID))
+	asAuthor.Delete(path).AssertRedirect(fmt.Sprintf("/questions/%d", answer.QuestionID))
 	client.AssertModelMissing(&answer)
 }
 
 func TestVotingMovesTheAnswerAndAuthorPoints(t *testing.T) {
 	client := tests.New(t)
 	answer := client.Create(factories.Answer)
-	first := client.Create(factories.User)
-	second := client.Create(factories.User)
+	upvoter := client.Create(factories.User)
+	anotherUpvoter := client.Create(factories.User)
 	path := fmt.Sprintf("/answers/%d/votes", answer.ID)
 
-	client.ActingAs(&first).Post(path, url.Values{"direction": {"up"}}).AssertOK()
-	client.ActingAs(&second).Post(path, url.Values{"direction": {"up"}}).AssertOK()
+	client.ActingAs(&upvoter).Post(path, url.Values{"direction": {"up"}}).AssertOK()
+	client.ActingAs(&anotherUpvoter).Post(path, url.Values{"direction": {"up"}}).AssertOK()
 
 	client.AssertDatabaseHas("answers", db.Values{"id": answer.ID, "points": 2})
 	client.AssertDatabaseHas("users", db.Values{"id": answer.UserID, "points": 2})
 
-	third := client.Create(factories.User)
-	client.ActingAs(&third).Post(path, url.Values{"direction": {"down"}}).AssertOK()
+	downvoter := client.Create(factories.User)
+	client.ActingAs(&downvoter).Post(path, url.Values{"direction": {"down"}}).AssertOK()
 
 	client.AssertDatabaseHas("answers", db.Values{"id": answer.ID, "points": 1})
 	client.AssertDatabaseHas("users", db.Values{"id": answer.UserID, "points": 1})

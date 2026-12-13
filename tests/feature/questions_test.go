@@ -83,17 +83,17 @@ func TestOnlyTheAuthorCanChangeAQuestion(t *testing.T) {
 	path := fmt.Sprintf("/questions/%d", question.ID)
 	form := url.Values{"title": {"A brand new title"}, "text": {"With brand new details."}, "tags[]": {"go"}}
 
-	as := client.ActingAs(&stranger)
-	as.Get(path + "/edit").AssertForbidden()
-	as.Put(path, form).AssertForbidden()
-	as.Delete(path).AssertForbidden()
+	asStranger := client.ActingAs(&stranger)
+	asStranger.Get(path + "/edit").AssertForbidden()
+	asStranger.Put(path, form).AssertForbidden()
+	asStranger.Delete(path).AssertForbidden()
 
-	author := client.ActingAs(question.User)
-	author.Get(path + "/edit").AssertOK().AssertInertia("Questions/Edit")
-	author.Put(path, form).AssertOK()
+	asAuthor := client.ActingAs(question.User)
+	asAuthor.Get(path + "/edit").AssertOK().AssertInertia("Questions/Edit")
+	asAuthor.Put(path, form).AssertOK()
 	client.AssertDatabaseHas("questions", db.Values{"id": question.ID, "title": "A brand new title"})
 
-	author.Delete(path).AssertRedirect("/")
+	asAuthor.Delete(path).AssertRedirect("/")
 	client.AssertModelMissing(&question)
 }
 

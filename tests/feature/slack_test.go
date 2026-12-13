@@ -27,12 +27,12 @@ func TestNewQuestionsAreAnnouncedOnSlack(t *testing.T) {
 	client := tests.New(t, laraveltest.Env(map[string]string{
 		"SLACK_WEBHOOK_URL": "https://hooks.slack.com/services/T000/B000/XXXX",
 	}))
-	sent := notificationtest.New(client)
+	outbox := notificationtest.New(client)
 	user := client.Create(factories.User, func(u *models.User) { u.Nickname = "octocat" })
 
 	client.ActingAs(&user).Post("/questions", newQuestion).AssertOK()
 
-	sent.AssertSent(func(asked notificationtest.Sent[notifications.QuestionAsked]) bool {
+	outbox.AssertSent(func(asked notificationtest.Sent[notifications.QuestionAsked]) bool {
 		message, ok := asked.Message[slack.Message]()
 
 		return ok && !asked.Queued &&
@@ -44,12 +44,12 @@ func TestNewQuestionsAreAnnouncedOnSlack(t *testing.T) {
 
 func TestQuestionsArePostedWithoutSlackConfigured(t *testing.T) {
 	client := tests.New(t)
-	sent := notificationtest.New(client)
+	outbox := notificationtest.New(client)
 	user := client.Create(factories.User)
 
 	client.ActingAs(&user).Post("/questions", newQuestion).AssertOK().AssertInertia("Questions/Show")
 
-	sent.AssertNotSent[notifications.QuestionAsked]()
+	outbox.AssertNotSent[notifications.QuestionAsked]()
 }
 
 func TestQuestionsArePostedEvenWhenSlackIsDown(t *testing.T) {
