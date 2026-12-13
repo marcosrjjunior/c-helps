@@ -5,15 +5,21 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
+	"net/url"
+	"slices"
+	"strings"
 
 	"go.laravel.com/auth"
 	"go.laravel.com/auth/social"
 	"go.laravel.com/db"
+	"go.laravel.com/httpclient"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/web"
 
 	"app/models"
+	"app/services"
 )
 
 func Redirect(r *web.Request) *web.Response {
@@ -31,6 +37,18 @@ func Callback(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	if settings := services.From(r); settings.OnlyCompanyMembers {
+		member, err := belongsTo(r, profile, settings.Company)
+		if err != nil {
+			return web.Fail(err)
+		}
+		if !member {
+			inertia.Flash(r, "error", fmt.Sprintf("Only public members of the %s GitHub organization can sign in.", settings.Company))
+
+			return web.Redirect("/login")
+		}
+	}
+
 	user, err := findOrCreateUser(r, profile)
 	if err != nil {
 		return web.Fail(err)
@@ -41,6 +59,28 @@ func Callback(r *web.Request) *web.Response {
 	}
 
 	return auth.RedirectIntended("/")
+}
+
+type organization struct {
+	Login string `json:"login"`
+}
+
+// belongsTo checks public memberships only: GitHub shares private ones solely
+// with apps granted the read:org scope.
+func belongsTo(ctx context.Context, profile *social.Profile, company string) (bool, error) {
+	if company == "" {
+		return false, nil
+	}
+
+	orgs, err := httpclient.Token(profile.Token.Access).
+		GetJSON[[]organization](ctx, "https://api.github.com/users/"+url.PathEscape(profile.Nickname)+"/orgs")
+	if err != nil {
+		return false, fmt.Errorf("listing GitHub organizations: %w", err)
+	}
+
+	return slices.ContainsFunc(orgs, func(org organization) bool {
+		return strings.EqualFold(org.Login, company)
+	}), nil
 }
 
 func findOrCreateUser(ctx context.Context, profile *social.Profile) (*models.User, error) {

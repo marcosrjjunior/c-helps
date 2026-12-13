@@ -26,6 +26,8 @@ Requirements: Go 1.27+, Bun, PostgreSQL, and the `laravel` CLI (`curl -fsSL http
 
    To post new questions to Slack, also set `SLACK_WEBHOOK_URL` to an [incoming webhook](https://api.slack.com/messaging/webhooks) for the channel you want. Leave it empty and the app works the same, without the Slack posts.
 
+   Set `COMPANY_NAME` to your GitHub organization's login (its slug) to show it in the masthead. To let only members of that organization sign in, also set `GITHUB_ONLY_COMPANY=true`. Members must make their membership public on GitHub, under the organization's **People** tab.
+
 3. Install, migrate (this creates the database if needed), and run:
 
    ```sh

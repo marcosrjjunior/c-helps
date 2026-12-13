@@ -8,6 +8,13 @@ import (
 )
 
 type Services struct {
+	// Company is the GitHub organization's login. It's shown in the masthead
+	// and, with OnlyCompanyMembers, is the organization people must belong to.
+	Company string
+
+	// OnlyCompanyMembers turns away anyone who isn't a public member of Company.
+	OnlyCompanyMembers bool
+
 	Slack Slack
 }
 
@@ -19,7 +26,9 @@ type Slack struct {
 
 func New(env *config.Env, app *laravel.App) Services {
 	return Services{
-		Slack: Slack{WebhookURL: env.String("SLACK_WEBHOOK_URL", "")},
+		Company:            env.String("COMPANY_NAME", ""),
+		OnlyCompanyMembers: env.Bool("GITHUB_ONLY_COMPANY", false),
+		Slack:              Slack{WebhookURL: env.String("SLACK_WEBHOOK_URL", "")},
 	}
 }
 

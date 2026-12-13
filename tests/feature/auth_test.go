@@ -5,6 +5,8 @@ import (
 
 	"go.laravel.com/auth/social"
 	"go.laravel.com/db"
+	"go.laravel.com/httpclienttest"
+	"go.laravel.com/laraveltest"
 
 	"app/database/factories"
 	"app/models"
@@ -64,4 +66,42 @@ func TestUsersCanLogOut(t *testing.T) {
 	user := client.Create(factories.User)
 
 	client.ActingAs(&user).Post("/logout", nil).AssertRedirect("/login").AssertGuest()
+}
+
+var octocat = &social.Profile{ID: "583231", Nickname: "octocat"}
+
+func onlyAcmeMembers(t *testing.T) *laraveltest.Client {
+	return tests.New(t, laraveltest.Env(map[string]string{
+		"COMPANY_NAME":        "acme",
+		"GITHUB_ONLY_COMPANY": "true",
+	}))
+}
+
+func TestCompanyMembersCanSignInWhenSignInIsLimitedToTheCompany(t *testing.T) {
+	client := onlyAcmeMembers(t)
+	github := httpclienttest.New(client).
+		Respond("api.github.com/users/octocat/orgs", httpclienttest.JSON([]map[string]string{{"login": "Acme"}}))
+
+	client.FakeSocial(social.GitHub, octocat).Get("/auth/github/callback").AssertRedirect("/").AssertAuthenticated()
+
+	github.AssertSentCount(1)
+}
+
+func TestOutsidersAreTurnedAwayWhenSignInIsLimitedToTheCompany(t *testing.T) {
+	client := onlyAcmeMembers(t)
+	httpclienttest.New(client).
+		Respond("api.github.com/users/octocat/orgs", httpclienttest.JSON([]map[string]string{{"login": "github"}}))
+
+	client.FakeSocial(social.GitHub, octocat).Get("/auth/github/callback").AssertRedirect("/login").AssertGuest()
+
+	client.AssertDatabaseCount("users", 0)
+}
+
+func TestAnyoneCanSignInWhenSignInIsNotLimitedToTheCompany(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"COMPANY_NAME": "acme"}))
+	github := httpclienttest.New(client)
+
+	client.FakeSocial(social.GitHub, octocat).Get("/auth/github/callback").AssertRedirect("/").AssertAuthenticated()
+
+	github.AssertSentCount(0)
 }

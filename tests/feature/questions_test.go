@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"go.laravel.com/db"
+	"go.laravel.com/laraveltest"
 	"go.laravel.com/model"
 
 	"app/database/factories"
@@ -162,4 +163,11 @@ func TestEditingAQuestionReplacesItsTags(t *testing.T) {
 	}
 
 	client.AssertDatabaseCount("tags", 3)
+}
+
+func TestPagesShowTheCompanyName(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"COMPANY_NAME": "Acme"}))
+	user := client.Create(factories.User)
+
+	client.ActingAs(&user).Get("/").AssertOK().AssertProp("company", "Acme")
 }
