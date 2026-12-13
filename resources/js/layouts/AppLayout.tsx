@@ -45,7 +45,7 @@ export default function AppLayout({ title, children }: { title: string; children
                         >
                             <MenuTrigger
                                 aria-label="Account"
-                                className="ml-auto flex items-center gap-2 rounded-md p-1 pr-2 transition hover:bg-navy-deep sm:ml-0"
+                                className="ml-auto flex h-auto items-center gap-2 rounded-md border-0 bg-transparent p-1 pr-2 transition hover:bg-navy-deep sm:ml-0"
                             >
                                 <UserAvatar user={user} />
                                 <span className="text-xs text-[#ccccdd] tabular-nums">{user.points}</span>

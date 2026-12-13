@@ -9,15 +9,15 @@ export default function QuestionRow({ question }: { question: Question }) {
 
     return (
         <li className="flex gap-5 px-5 py-4">
-            <dl className="flex w-28 shrink-0 gap-3 text-center">
-                <div className="flex-1">
+            <dl className="flex w-32 shrink-0 gap-2 self-start text-center">
+                <div className="flex-1 px-1 py-1.5">
                     <dd className="text-lg font-semibold text-stone-800 tabular-nums">
                         {question.answers_points ?? 0}
                     </dd>
                     <dt className="text-[11px] tracking-wide text-stone-500 uppercase">votes</dt>
                 </div>
                 <div
-                    className={`flex-1 rounded-lg ${answers > 0 ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-100' : 'text-stone-800'}`}
+                    className={`flex-1 rounded-lg px-1 py-1.5 ${answers > 0 ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-100' : 'text-stone-800'}`}
                 >
                     <dd className="text-lg font-semibold tabular-nums">{answers}</dd>
                     <dt className="text-[11px] tracking-wide uppercase opacity-70">answers</dt>
