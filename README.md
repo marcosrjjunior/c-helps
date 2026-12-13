@@ -1,38 +1,54 @@
 # c-helps
 
-> Q&A for a specific github's company. Slack integration. Inspired by the stackoverflow.
+> This project was created in 2015 and was recently migrated to [Laravel Go](https://laravel.com/go/docs/installation) to try out a new language and structure.
 
-## Setup (Laravel 5.2)
+A Q&A app for a team, inspired by Stack Overflow. People sign in with GitHub to ask questions, answer them, tag them and vote on answers. New questions can be posted to a Slack channel.
 
-First, create a new github app, visit [GitHub's New Application page](https://github.com/settings/applications/new), fill out the form, and grab your client ID, secret and callback URL.
+## Stack
 
-After that, create a new webhook slack service, visit [Slack New Webhook](https://my.slack.com/services/new/incoming-webhook/)
+- [Laravel Go](https://laravel.com/go/docs/installation) (beta) for the backend: routing, models, migrations, validation, authorization and GitHub login.
+- PostgreSQL.
+- Inertia + React + TypeScript + Tailwind CSS on the frontend, using unstyled components from [UI SDK](https://ui-sdk.dev) (beta).
 
-Finally fill the informations in the .env file
+## Setup
 
-````
-GITHUB_ID=XXXXX
-GITHUB_SECRET=XXXXXXXXXXXXXXXXXX
-GITHUB_CALLBACK_URL=http://XXXXXXX/auth/github/callback
+Requirements: Go 1.27+, Bun, PostgreSQL, and the `laravel` CLI (`curl -fsSL https://laravel.com/install.sh | sh`).
 
-GITHUB_ONLY_COMPANY=false // true: you'll can access if you belongs to a company. Company needs to be public in your profile
-C-HELPS_COMPANY=name of your company, just like in the github (slug)
+1. Create a GitHub OAuth app (**Settings → Developer settings → OAuth Apps**). Set its callback URL to `http://localhost:8000/auth/github/callback`.
 
-SLACK_WEBHOOK_URL=https://hooks.slack.com/services/XXX/XXX/XXX
-SLACK_TO=#general //#channel or @direct messages
-SLACK_ICON=:ghost: //slack icons or img
-````
+2. Copy the environment file with `cp .env.example .env`, then fill in your database and keys:
 
-````
-composer install
-vendor/bin/homestead make
-vagrant up
-.../vagrant php artisan migrate
-````
+   ```ini
+   DATABASE_URL=postgres://postgres@127.0.0.1/c_helps
+   GITHUB_CLIENT_ID=...
+   GITHUB_CLIENT_SECRET=...
+   ```
 
-## Screenshots
+   To post new questions to Slack, also set `SLACK_WEBHOOK_URL` to an [incoming webhook](https://api.slack.com/messaging/webhooks) for the channel you want. Leave it empty and the app works the same, without the Slack posts.
+
+3. Install, migrate (this creates the database if needed), and run:
+
+   ```sh
+   bun install
+   laravel migrate --force        # add --seed for demo data
+   laravel dev                    # open http://localhost:8000
+   ```
+
+## Development
+
+```sh
+go test ./...          # feature tests (uses throwaway copies of the database)
+bun run types:check    # TypeScript
+bun run check          # lint + format
+bun run build          # production assets
+```
+
+For production, build the assets and the binary, then run it:
+
+```sh
+bun run build && go build -o app . && ./app migrate --force && ./app
+```
+
+## Screenshots (2015 version)
+
 <a href="#"><img src="https://cloud.githubusercontent.com/assets/5287262/11325827/4af65494-913f-11e5-9941-6f743c25b57b.png" alt="c-helps"></a>
-
-<a href="#"><img src="https://cloud.githubusercontent.com/assets/5287262/11325774/c5254fba-913d-11e5-86c4-f628570afb8b.png" alt="c-helps"></a>
-
-<a href="#"><img src="https://cloud.githubusercontent.com/assets/5287262/11325776/c9def434-913d-11e5-8141-74d26b5bda18.png" alt="c-helps"></a>
