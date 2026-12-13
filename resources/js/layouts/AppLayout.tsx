@@ -6,7 +6,6 @@ import type { ReactNode } from 'react';
 
 import { Search } from '@/components/Icons';
 import UserAvatar from '@/components/UserAvatar';
-import { buttonClass } from '@/lib/ui';
 import type { SharedProps } from '@/types';
 
 export default function AppLayout({ title, children }: { title: string; children: ReactNode }) {
@@ -17,10 +16,13 @@ export default function AppLayout({ title, children }: { title: string; children
     return (
         <>
             <Head title={`${title} · ${props.name}`} />
-            <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur">
-                <div className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4">
-                    <Link href="/" className="font-serif text-2xl text-brand-900">
-                        C-Helps
+            <header className="sticky top-0 z-20 bg-navy">
+                <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4 pr-20">
+                    <Link
+                        href="/questions/create"
+                        className="font-display text-sm tracking-[0.08em] text-[#ccccdd] uppercase transition hover:text-white"
+                    >
+                        Ask question
                     </Link>
 
                     <Form action="/" method="get" className="relative ml-auto hidden w-full max-w-xs sm:block">
@@ -29,15 +31,11 @@ export default function AppLayout({ title, children }: { title: string; children
                             type="search"
                             name="search"
                             defaultValue={search}
-                            placeholder="Search questions…"
+                            placeholder="Search"
                             aria-label="Search questions"
-                            className="w-full rounded-lg border border-stone-200 bg-stone-50 py-2 pr-3 pl-9 text-sm outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                            className="w-full rounded-md border-0 bg-white py-1.5 pr-3 pl-9 text-sm outline-none focus:ring-2 focus:ring-brand-100"
                         />
                     </Form>
-
-                    <Link href="/questions/create" className={`${buttonClass} ml-auto sm:ml-0`}>
-                        Ask question
-                    </Link>
 
                     {user && (
                         <Menu
@@ -47,10 +45,10 @@ export default function AppLayout({ title, children }: { title: string; children
                         >
                             <MenuTrigger
                                 aria-label="Account"
-                                className="flex items-center gap-2 rounded-full p-0.5 pr-3 ring-1 ring-stone-200 transition hover:bg-stone-50"
+                                className="ml-auto flex items-center gap-2 rounded-md p-1 pr-2 transition hover:bg-navy-deep sm:ml-0"
                             >
                                 <UserAvatar user={user} />
-                                <span className="text-sm font-semibold text-stone-700 tabular-nums">{user.points}</span>
+                                <span className="text-xs text-[#ccccdd] tabular-nums">{user.points}</span>
                             </MenuTrigger>
                             <MenuContent className="min-w-44">
                                 <div className="px-2 py-1.5 text-xs text-stone-500">
@@ -65,15 +63,28 @@ export default function AppLayout({ title, children }: { title: string; children
                 </div>
             </header>
 
+            <div className="bg-navy-deep">
+                <div className="mx-auto grid max-w-5xl items-center gap-6 px-4 py-10 md:grid-cols-[7fr_5fr]">
+                    <Link href="/" className="font-display text-6xl leading-none text-[#fefeff] sm:text-7xl">
+                        {props.name}
+                    </Link>
+                    <div className="flex min-h-28 items-center justify-center rounded-md border border-[#000022] bg-navy px-6 py-6 text-center">
+                        <p className="font-display text-4xl text-[#efefff]">{props.company || 'Your Company'}</p>
+                    </div>
+                </div>
+            </div>
+
             <main className="mx-auto max-w-5xl px-4 py-8">
                 <FlashMessage flash={flash} />
                 {children}
             </main>
 
-            <footer className="mx-auto max-w-5xl px-4 pb-10 text-xs text-stone-400">
-                <a href="https://github.com/marcosrjjunior/c-helps" className="hover:text-stone-600">
-                    c-helps on GitHub
-                </a>
+            <footer className="mt-10 bg-[#cecece] py-10">
+                <div className="mx-auto max-w-5xl px-4 text-xs text-stone-600">
+                    <a href="https://github.com/marcosrjjunior/c-helps" className="hover:text-stone-900">
+                        c-helps on GitHub
+                    </a>
+                </div>
             </footer>
 
             <OverlayHost />

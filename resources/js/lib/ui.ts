@@ -10,4 +10,4 @@ export const quietButtonClass =
 export const inputClass =
     'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs outline-none transition placeholder:text-stone-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 data-invalid:border-red-500';
 
-export const cardClass = 'rounded-xl border border-stone-200 bg-white shadow-xs';
+export const cardClass = 'rounded-sm bg-white shadow-xs';

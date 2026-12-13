@@ -10,7 +10,7 @@ export default function Login() {
             <Head title="Sign in · C-Helps" />
             <div className="flex min-h-screen items-center justify-center px-4">
                 <div className="w-full max-w-sm text-center">
-                    <h1 className="font-serif text-5xl text-brand-900">C-Helps</h1>
+                    <h1 className="font-display text-6xl tracking-wide text-navy">C-Helps</h1>
                     <p className="mt-3 text-sm text-stone-500">Questions and answers for your team.</p>
 
                     {typeof flash.error === 'string' && (

@@ -51,6 +51,7 @@ export interface Paginator<T> {
 
 export interface SharedProps {
     name: string;
+    company: string;
     auth: { user: User | null };
     [key: string]: unknown;
 }
