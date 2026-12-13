@@ -7,57 +7,57 @@
 @source not '../../storage';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-sans:
+    'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
 
-    --color-brand-50: oklch(0.97 0.02 275);
-    --color-brand-100: oklch(0.93 0.04 275);
-    --color-brand-500: oklch(0.5 0.17 275);
-    --color-brand-600: oklch(0.42 0.17 275);
-    --color-brand-700: oklch(0.35 0.15 275);
-    --color-brand-900: oklch(0.24 0.11 275);
+  --color-brand-50: oklch(0.97 0.02 275);
+  --color-brand-100: oklch(0.93 0.04 275);
+  --color-brand-500: oklch(0.5 0.17 275);
+  --color-brand-600: oklch(0.42 0.17 275);
+  --color-brand-700: oklch(0.35 0.15 275);
+  --color-brand-900: oklch(0.24 0.11 275);
 
-    /* The original C-Helps navy: navbar and company panel, then the darker masthead. */
-    --color-navy: #111166;
-    --color-navy-deep: #000044;
+  /* The original C-Helps navy: navbar and company panel, then the darker masthead. */
+  --color-navy: #111166;
+  --color-navy-deep: #000044;
 }
 
 :root {
-    color-scheme: light;
-    --ui-primary: var(--color-brand-600);
-    --ui-primary-foreground: white;
-    --ui-ring: var(--color-brand-500);
-    --ui-ring-border: var(--color-brand-500);
-    --ui-radius: 0.5rem;
-    --ui-font-size: 0.875rem;
-    --ui-font-sans: var(--font-sans);
+  color-scheme: light;
+  --ui-primary: var(--color-brand-600);
+  --ui-primary-foreground: white;
+  --ui-ring: var(--color-brand-500);
+  --ui-ring-border: var(--color-brand-500);
+  --ui-radius: 0.5rem;
+  --ui-font-size: 0.875rem;
+  --ui-font-sans: var(--font-sans);
 }
 
 body {
-    @apply bg-[#efefef] font-sans text-stone-900;
+  @apply bg-[#efefef] font-sans text-stone-900;
 }
 
 /* web.css underlines every link; links here are styled where they're used... */
 @layer components {
-    a {
-        color: inherit;
-        text-decoration: none;
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 @keyframes octocat-wave {
-    0%,
-    100% {
-        transform: rotate(0);
-    }
-    20%,
-    60% {
-        transform: rotate(-25deg);
-    }
-    40%,
-    80% {
-        transform: rotate(10deg);
-    }
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20%,
+  60% {
+    transform: rotate(-25deg);
+  }
+  40%,
+  80% {
+    transform: rotate(10deg);
+  }
 }
