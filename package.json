@@ -1,10 +1,40 @@
 {
   "private": true,
-  "devDependencies": {
-    "gulp": "^3.8.8"
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"bun run dev:server\" \"bun run dev:vite\"",
+    "dev:server": "go run github.com/air-verse/air@v1.67.4",
+    "dev:vite": "vp dev",
+    "build": "vp build",
+    "types:check": "tsc --noEmit",
+    "check": "vp check",
+    "check:fix": "vp check --fix"
   },
   "dependencies": {
-    "laravel-elixir": "^3.0.0",
-    "bootstrap-sass": "^3.0.0"
+    "@inertiajs/react": "^3.8.0",
+    "@inertiajs/vite": "^3.8.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
+    "@vitejs/plugin-react": "^6.1.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "concurrently": "^10.0.6",
+    "laravel-vite-plugin": "^3.2.0",
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   }
 }
