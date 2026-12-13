@@ -1,6 +1,6 @@
 # c-helps
 
-> This project was created in 2015 and was recently migrated to [Laravel Go](https://laravel.com/go/docs/installation) to try out a new language and structure.
+> This project was created in 2015 and was recently migrated to [Laravel Go](https://laravel.com/go/docs/installation) to try out a new language and structure. The app's logic was kept the same: questions, answers, tags, votes and points, GitHub sign-in (optionally limited to your company's organization) and the Slack announcements all work as they did in the original.
 
 A Q&A app for a team, inspired by Stack Overflow. People sign in with GitHub to ask questions, answer them, tag them and vote on answers. New questions can be posted to a Slack channel.
 
@@ -51,6 +51,12 @@ For production, build the assets and the binary, then run it:
 bun run build && go build -o app . && ./app migrate --force && ./app
 ```
 
-## Screenshots (2015 version)
+## Screenshots
 
-<a href="#"><img src="https://cloud.githubusercontent.com/assets/5287262/11325827/4af65494-913f-11e5-9941-6f743c25b57b.png" alt="c-helps"></a>
+![Latest questions on the home page](.github/screenshots/home.png)
+
+![A question with its answers](.github/screenshots/question.png)
+
+New questions announced in Slack:
+
+![Slack announcement for a new question](https://cloud.githubusercontent.com/assets/5287262/11325776/c9def434-913d-11e5-8141-74d26b5bda18.png)
