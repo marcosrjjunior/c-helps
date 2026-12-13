@@ -1,6 +1,6 @@
 # c-helps
 
-> This project was created in 2015 and was recently migrated to [Laravel Go](https://laravel.com/go/docs/installation) to try out a new language and structure. The app's logic was kept the same: questions, answers, tags, votes and points, GitHub sign-in (optionally limited to your company's organization) and the Slack announcements all work as they did in the original.
+> This project was created in 2015 and was recently migrated to [Laravel Go](https://laravel.com/go/docs/installation) to try out a new language and structure. The app's logic was kept the same; only Vue and jQuery were replaced with React.
 
 A Q&A app for a team, inspired by Stack Overflow. People sign in with GitHub to ask questions, answer them, tag them and vote on answers. New questions can be posted to a Slack channel.
 
@@ -24,9 +24,9 @@ Requirements: Go 1.27+, Bun, PostgreSQL, and the `laravel` CLI (`curl -fsSL http
    GITHUB_CLIENT_SECRET=...
    ```
 
-   To post new questions to Slack, also set `SLACK_WEBHOOK_URL` to an [incoming webhook](https://api.slack.com/messaging/webhooks) for the channel you want. Leave it empty and the app works the same, without the Slack posts.
+   **Optional, Slack:** to post new questions to a channel, set `SLACK_WEBHOOK_URL` to an [incoming webhook](https://api.slack.com/messaging/webhooks). Leave it empty and the app works the same, without the Slack posts.
 
-   Set `COMPANY_NAME` to your GitHub organization's login (its slug) to show it in the masthead. To let only members of that organization sign in, also set `GITHUB_ONLY_COMPANY=true`. Members must make their membership public on GitHub, under the organization's **People** tab.
+   **Optional, company:** set `COMPANY_NAME` to your GitHub organization's login (its slug) to show it in the masthead. To let only members of that organization sign in, also set `GITHUB_ONLY_COMPANY=true`. Members must make their membership public on GitHub, under the organization's **People** tab.
 
 3. Install, migrate (this creates the database if needed), and run:
 
